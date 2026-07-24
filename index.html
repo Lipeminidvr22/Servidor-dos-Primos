@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primos do Discord!! #100</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-card: rgba(43, 45, 49, 0.75); /* Transparência suave nos cards */
+            --discord-purple: #5865f2;
+            --discord-hover: #4752c4;
+            --text-main: #f2f3f5;
+            --text-muted: #b5bac1;
+            --accent: #23a55a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'gg sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* PLANO DE FUNDO FIXO */
+            background-image: url(banner.png); /* Substitua pelo nome/caminho da sua imagem */
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #0d0b18;
+            
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ANIMAÇÃO DE APARIÇÃO SUAVE */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.5); }
+            70% { box-shadow: 0 0 0 14px rgba(88, 101, 242, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(88, 101, 242, 0); }
+        }
+
+        /* HEADER */
+        header {
+            background-color: rgba(17, 18, 20, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--discord-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .logo-area:hover .logo-icon {
+            transform: rotate(15deg) scale(1.05);
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 5rem 1.5rem 3rem 1.5rem;
+            background: transparent;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h2 {
+            font-size: 2.7rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(140, 82, 255, 0.6), 0 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .btn-discord {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--discord-purple);
+            color: #fff;
+            padding: 15px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-discord:hover {
+            background-color: var(--discord-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6);
+        }
+
+        /* CONTAINER & CARDS */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            width: 100%;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .grid-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--discord-purple);
+            box-shadow: 0 12px 25px rgba(88, 101, 242, 0.3);
+            background-color: rgba(43, 45, 49, 0.88);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--discord-purple);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.5));
+        }
+
+        .card:hover i {
+            transform: scale(1.15);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* NOVA SEÇÃO: GALERIA DE PRINTS */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--discord-purple);
+            box-shadow: 0 10px 25px rgba(88, 101, 242, 0.4);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-info {
+            padding: 1.2rem;
+        }
+
+        .gallery-info h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .gallery-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* REGRAS */
+        .rules-box {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 5px solid var(--discord-purple);
+            transition: transform 0.3s ease;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .rules-box:hover {
+            transform: scale(1.01);
+        }
+
+        .rules-box h3 {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .rules-list li {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rules-list li i {
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            background-color: rgba(17, 18, 20, 0.85);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            .hero { padding: 3rem 1rem 1.5rem 1rem; }
+            .hero h2 { font-size: 1.9rem; }
+            .hero p { font-size: 1rem; }
+            .grid-games, .gallery-grid, .rules-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-brands fa-discord"></i></div>
+            <div class="logo-text">
+                <h1>Primos do Discord!!</h1>
+                <span>● Servidor Ativo</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>A casa da resenha e da jogatina! 🎮</h2>
+        <p>Aquele espaço da comunidade pra colar na call, jogar uma partida de boa e trocar uma ideia com a galera.</p>
+        <a href="https://discord.gg/9uXKBKzX4Y" target="_blank" class="btn-discord">
+            <i class="fa-brands fa-discord"></i> Entrar no Server
+        </a>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">O que rola no server?</h2>
+        
+        <div class="grid-games">
+            <div class="card">
+                <i class="fa-solid fa-cube"></i>
+                <h3>Minecraft</h3>
+                <p>Mundo sobrevivência, construções em grupo e muita exploração com a galera.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-gamepad"></i>
+                <h3>Roblox</h3>
+                <p>Minigames variados, zueira sem fim e vários mapas pra passar o tempo.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Resenha & Calls</h3>
+                <p>Canais de voz sempre abertos pra conversar, assistir transmissões e dar risada.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-trophy"></i>
+                <h3>Outros Jogos</h3>
+                <p>De partidas casuais a jogos em equipe. Tem espaço pra todo tipo de game!</p>
+            </div>
+        </div>
+
+        <h2 class="section-title"><i class="fa-solid fa-camera"></i> Um gostinho do Server</h2>
+        <div class="gallery-grid">
+            
+            <div class="gallery-card">
+                <img src="1.png" alt="Print do Server 1">
+                <div class="gallery-info">
+                    <h4>Resenha no Chat</h4>
+                    <p>Galera trocando ideia sobre os cursos e as matérias da facul!</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="2.png" alt="Print do Server 2">
+                <div class="gallery-info">
+                    <h4>Transmissão & Calls</h4>
+                    <p>Sempre rola call de jogos ou transmissão de episódios com os primos.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="3.png" alt="Print do Server 3">
+                <div class="gallery-info">
+                    <h4>Anúncios & Eventos</h4>
+                    <p>Servidor organizado com eventos e avisos constantes pra galera.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rules-box">
+            <h3><i class="fa-solid fa-shield-halved"></i> Convivência no Server</h3>
+            <ul class="rules-list">
+                <li><i class="fa-solid fa-check"></i> Respeito com todo mundo</li>
+                <li><i class="fa-solid fa-check"></i> Sem spam ou flood nos chats</li>
+                <li><i class="fa-solid fa-check"></i> Usar os chats certos</li>
+                <li><i class="fa-solid fa-check"></i> Boa convivência nas calls</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Primos do Discord!! — Feito pra reunir os amigos.</p>
+    </footer>
+
+</body>
+</html>
